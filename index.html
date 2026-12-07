@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY MOBILE CONTROL</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0b1120;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.login {
+  width: 100%;
+  max-width: 360px;
+  padding: 25px;
+  box-sizing: border-box;
+  background: #172033;
+  border-radius: 16px;
+}
+h2 { color: #38bdf8; text-align: center; }
+p { text-align: center; color: #cbd5e1; }
+input, button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 8px;
+}
+input { background: #0f172a; color: white; }
+button {
+  background: #0284c7;
+  color: white;
+  font-weight: bold;
+}
+#message { font-size: 14px; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div class="login">
+  <h2>MY MOBILE CONTROL</h2>
+  <p>Personal Device Login</p>
+
+  <input id="email" type="email"
+    placeholder="Enter your email">
+
+  <input id="password" type="password"
+    placeholder="Enter your password">
+
+  <button id="loginButton">LOGIN</button>
+
+  <p id="message">Please sign in to continue.</p>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyD-f-_RohtJWuPazrF5zp3hGVht8YJtPwQ",
+  authDomain: "my-mobile-control-145ee.firebaseapp.com",
+  projectId: "my-mobile-control-145ee",
+  storageBucket: "my-mobile-control-145ee.firebasestorage.app",
+  messagingSenderId: "532152346469",
+  appId: "1:532152346469:web:d1f421ba9e67118e2d238c"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+document.getElementById("loginButton")
+.addEventListener("click", async function() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
+
+  if (!email || !password) {
+    message.textContent = "Enter email and password.";
+    return;
+  }
+
+  message.textContent = "Please wait...";
+
+  try {
+    const result = await auth.signInWithEmailAndPassword(
+      email, password
+    );
+    message.textContent =
+      "Login successful! Welcome " + result.user.email;
+  } catch (error) {
+    message.textContent = "Login error: " + error.message;
+  }
+});
+</script>
+</body>
+</html>
