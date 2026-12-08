@@ -96,6 +96,51 @@ document.getElementById("loginButton")
     );
     message.textContent =
       "Login successful! Welcome " + result.user.email;
+    
+    document.querySelector(".login").style.display = "none";
+
+    const dashboard = document.createElement("div");
+    dashboard.className = "login";
+    dashboard.innerHTML = `
+      <h2>MY MOBILE CONTROL</h2>
+      <p>Device Dashboard</p>
+
+      <div style="background:#0f172a;padding:15px;border-radius:10px;margin:15px 0;">
+        <h3>Device Status</h3>
+        <p>Website: Connected</p>
+        <p>Android Device: Not Paired</p>
+      </div>
+
+      <button id="pairButton">Connect / Pair Device</button>
+      <button id="screenButton">Screen Sharing</button>
+      <button id="permissionButton">Permissions</button>
+
+      <p id="deviceMessage">Android companion app is not connected yet.</p>
+
+      <button id="logoutButton" style="background:#dc2626;">
+        Logout
+      </button>
+    `;
+
+    document.body.appendChild(dashboard);
+
+    document.getElementById("pairButton").onclick = function() {
+      alert("Device pairing will be available after Android app setup.");
+    };
+
+    document.getElementById("screenButton").onclick = function() {
+      alert("Screen sharing requires the Android companion app and your permission.");
+    };
+
+    document.getElementById("permissionButton").onclick = function() {
+      alert("Android permissions will be configured in the companion app.");
+    };
+
+    document.getElementById("logoutButton").onclick = async function() {
+      await auth.signOut();
+      location.reload();
+    };
+
   } catch (error) {
     message.textContent = "Login error: " + error.message;
   }
